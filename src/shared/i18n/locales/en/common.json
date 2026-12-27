@@ -19,6 +19,8 @@
     "settings": "Settings"
   },
   "mainInfo": {
+    "exploreDemo": "Explore Interactive Demo",
+    "demoNote": "No sign-up required. Explore with sample data.",
     "title": {
       "before": "Smart alerts and analytics",
       "highlight": "to grow",
