@@ -3,6 +3,9 @@ import animationUrl from '../../assets/main.json?url';
 import { Trans, useTranslation } from 'react-i18next';
 import { Container } from '../ui/container';
 import { Typography } from 'antd';
+import { ArrowRightOutlined } from '@ant-design/icons';
+import { Link } from 'react-router-dom';
+import { isDemoMode } from '../../shared/demo/config';
 import styles from './MainInfo.module.scss';
 
 export function MainInfo() {
@@ -31,6 +34,16 @@ export function MainInfo() {
           <Typography.Paragraph type="secondary" className={styles.description}>
             {t('mainInfo.description')}
           </Typography.Paragraph>
+
+          {isDemoMode && (
+            <>
+              <Link className={styles.demoButton} to="/shops">
+                {t('mainInfo.exploreDemo')}
+                <ArrowRightOutlined aria-hidden="true" />
+              </Link>
+              <p className={styles.demoNote}>{t('mainInfo.demoNote')}</p>
+            </>
+          )}
 
           <div className={styles.animationRow}>
             <div className={styles.animationWrap}>

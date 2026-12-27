@@ -39,6 +39,31 @@
   font-size: 16px;
 }
 
+.inner .demoButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: #0d0d0d;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 23px;
+  text-decoration: none;
+
+  &:hover {
+    background: #303030;
+  }
+}
+
+.demoNote {
+  margin: 14px 0 0;
+  color: #50536a;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
 .animationRow {
   width: 100%;
   display: flex;
