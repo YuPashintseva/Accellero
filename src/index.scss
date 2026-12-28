@@ -50,19 +50,3 @@ textarea {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-
-.app-hide-mobile {
-  display: none;
-}
-.app-show-mobile {
-  display: inline-flex;
-}
-
-@media (min-width: 768px) {
-  .app-hide-mobile {
-    display: block;
-  }
-  .app-show-mobile {
-    display: none;
-  }
-}
