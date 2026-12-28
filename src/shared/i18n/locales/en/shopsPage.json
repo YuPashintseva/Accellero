@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "Here are all your shops",
+    "title": "My Shops",
     "subtitle": "Register your shops to have access to all features"
   },
   "form": {
@@ -28,7 +28,7 @@
       "shopNameDescription": "The store name can be anything that is clear and convenient for you. It does not have to match your store name on Wildberries."
     },
     "submitting": "submitting",
-    "submit": "submit"
+    "submit": "Save Changes"
   },
   "table": {
     "title": "Your shops",

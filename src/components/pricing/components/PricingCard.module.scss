@@ -46,6 +46,20 @@
   margin: 0;
 }
 
+@media (max-width: 575px) {
+  .priceRow {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .priceRow h1.price {
+    margin: 0;
+    font-size: clamp(24px, 7.5vw, 38px);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+}
+
 .description {
   margin-top: 12px;
 }

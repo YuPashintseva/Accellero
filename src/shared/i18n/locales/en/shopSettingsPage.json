@@ -1,7 +1,7 @@
 {
   "header": {
-    "title": "Here are all settings of your shop",
-    "subtitle": "You can apply custom settings to alers"
+    "title": "Shop Settings",
+    "subtitle": "Customize your shop alerts"
   },
   "settings": {
     "page": {
@@ -71,7 +71,7 @@
           "removeProductAria": "Remove {{title}} from selection",
           "productsLoading": "Loading products…",
           "productsEmpty": "No products available.",
-          "submit": "Submit",
+          "submit": "Save Changes",
           "noShop": "Select a shop to configure alerts.",
           "listTitle": "Existing alerts"
         }
@@ -128,9 +128,9 @@
             "minimalist": "Minimalist"
           },
           "responseLengthOptions": {
-            "short": "Short (less than 200 symbols)",
-            "medium": "Medium (less than 400 symbols)",
-            "long": "Long (less than 600 symbols)"
+            "short": "Short (Under 200 characters)",
+            "medium": "Medium (Under 400 characters)",
+            "long": "Long (Under 600 characters)"
           },
           "addressingOptions": {
             "ty": "Ty",
@@ -142,7 +142,7 @@
             "expressive": "Expressive"
           },
           "isActiveLabel": "Active",
-          "submit": "Submit",
+          "submit": "Save Changes",
           "noShop": "Select a shop to configure AI responses.",
           "listTitle": "Existing AI responses"
         },
@@ -207,7 +207,7 @@
             "empathic": "Empathic",
             "minimalist": "Minimalist"
           },
-          "submit": "Submit",
+          "submit": "Save Changes",
           "noShop": "Select a shop to configure AI templates."
         }
       }

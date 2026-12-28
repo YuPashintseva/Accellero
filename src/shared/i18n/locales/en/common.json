@@ -40,6 +40,8 @@
       "rub": "RUB"
     },
     "period": "/month",
+    "showDetails": "Read More",
+    "hideDetails": "Show Less",
     "billingPeriods": {
       "title": "Subscription term",
       "option": "{{months}} mo — {{discount}}% off",

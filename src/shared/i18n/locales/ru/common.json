@@ -40,6 +40,8 @@
       "rub": "Рубли"
     },
     "period": "/месяц",
+    "showDetails": "Читать далее",
+    "hideDetails": "Свернуть",
     "billingPeriods": {
       "title": "Срок подписки",
       "option": "{{months}} мес. — скидка {{discount}}%",

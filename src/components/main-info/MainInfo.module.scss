@@ -16,6 +16,14 @@
   margin-top: 16px;
 }
 
+@media (max-width: 575px) {
+  .inner h1.title {
+    font-size: clamp(24px, 7.5vw, 38px);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+}
+
 .highlight {
   display: inline-block;
   font-weight: 700;

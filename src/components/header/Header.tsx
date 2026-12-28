@@ -137,7 +137,7 @@ export function Header() {
             </Typography.Text>
           </Link>
 
-          <div className="app-hide-mobile">
+          <div className={styles.navigation}>
             <Space size={18}>
               {navLinks.map((l) => (
                 <Button
@@ -178,14 +178,14 @@ export function Header() {
                   trigger={['click']}
                   placement="bottomRight"
                 >
-                  <Button type="text">
+                  <Button type="text" title={user?.name || user?.email}>
                     <Flex align="center" gap={8}>
                       <Avatar
                         size={32}
                         src={user?.picture || avatar}
                         alt="avatar"
                       />
-                      <span className={styles.userName}>{user?.name}</span>
+                      <span className={styles.userName}>{user?.name || user?.email}</span>
                     </Flex>
                   </Button>
                 </Dropdown>
@@ -193,7 +193,7 @@ export function Header() {
             </div>
 
             <Button
-              className="app-show-mobile"
+              className={styles.menuToggle}
               icon={<MenuOutlined />}
               onClick={() => setMobileOpen(true)}
             />
@@ -207,8 +207,17 @@ export function Header() {
         open={mobileOpen}
         onClose={() => setMobileOpen(false)}
       >
+        {isAuthorized && (
+          <Flex align="center" gap={12} className={styles.drawerProfile}>
+            <Avatar size={40} src={user?.picture || avatar} alt="" />
+            <div>
+              <Typography.Text strong>{user?.name}</Typography.Text>
+              <div>{user?.email}</div>
+            </div>
+          </Flex>
+        )}
         <div>
-          <Space direction="vertical" className={styles.fullWidth} size={4}>
+          <Space orientation="vertical" className={styles.fullWidth} size={4}>
             {navMenuItems.map((item) => (
               <Button
                 key={String(item.key)}
@@ -224,7 +233,7 @@ export function Header() {
         </div>
         <div className={styles.drawerActions}>
           {!isAuthorized ? (
-            <Space direction="vertical" className={styles.fullWidth}>
+            <Space orientation="vertical" className={styles.fullWidth}>
               <Button block onClick={() => navigate('/login')}>
                 {t('header.signin')}
               </Button>
@@ -237,7 +246,7 @@ export function Header() {
               </Button>
             </Space>
           ) : (
-            <Space direction="vertical" className={styles.fullWidth}>
+            <Space orientation="vertical" className={styles.fullWidth}>
               <Button
                 icon={<SettingOutlined />}
                 block

@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { useMemo, useState } from 'react';
 import { ALERTS_PAGE_SIZE } from '../../../../globals';
-import { Alert as AntAlert, Button, Card, Table, Tag, Tooltip } from 'antd';
+import { Alert as AntAlert, Button, Card, Grid, Table, Tag, Tooltip } from 'antd';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import type { Alert, Product } from '../../types';
 import type { AlertsDataState } from '../alerts/types';
@@ -33,6 +33,7 @@ export function AlertsTable({
   onUpdated,
 }: Props) {
   const { t } = useTranslation('shopSettingsPage');
+  const { lg } = Grid.useBreakpoint();
   const DEFAULT_TRANSLATE = 'settings.tabs.alerts';
   const DEFAULT_TRANSLATE_FORM = `${DEFAULT_TRANSLATE}.form`;
   const DEFAULT_TRANSLATE_TABLE = `${DEFAULT_TRANSLATE}.table`;
@@ -46,6 +47,15 @@ export function AlertsTable({
   const productsByID = useMemo(() => {
     return new Map(products.map((p) => [p.id, p] as const));
   }, [products]);
+
+  const renderStatus = (status: Alert['status']) => (
+    <Tag className={styles.status}>
+      {t(`${DEFAULT_TRANSLATE_TABLE}.statusValue.${status}`)}
+    </Tag>
+  );
+
+  const renderType = (type: Alert['type']) =>
+    t(`${DEFAULT_TRANSLATE_FORM}.alertTypes.${type}`);
 
   const renderProductNames = (productId: unknown) => {
     if (productId == null) {
@@ -85,7 +95,9 @@ export function AlertsTable({
       ) : null}
 
       <Table<Alert>
-        scroll={{ x: 'max-content' }}
+        className={styles.table}
+        size={lg ? 'middle' : 'small'}
+        tableLayout="fixed"
         rowKey={(a) => a.id}
         loading={state.loading}
         dataSource={state.items}
@@ -103,36 +115,46 @@ export function AlertsTable({
           {
             title: t(`${DEFAULT_TRANSLATE_TABLE}.productName`),
             key: 'productId',
-            render: (_: unknown, alert) => renderProductNames(alert.productId),
+            render: (_: unknown, alert) =>
+              lg ? renderProductNames(alert.productId) : (
+                <div className={styles.compactAlert}>
+                  <div>{renderProductNames(alert.productId)}</div>
+                  <span>{alert.message}</span>
+                  <span>{renderType(alert.type)}</span>
+                  {renderStatus(alert.status)}
+                </div>
+              ),
           },
           {
             title: t(`${DEFAULT_TRANSLATE_TABLE}.productMessage`),
             dataIndex: 'message',
             key: 'message',
+            responsive: ['lg'],
           },
           {
             title: t(`${DEFAULT_TRANSLATE_TABLE}.status`),
             dataIndex: 'status',
             key: 'status',
-            render: (status: Alert['status']) => (
-              <Tag>{t(`${DEFAULT_TRANSLATE_TABLE}.statusValue.${status}`)}</Tag>
-            ),
+            responsive: ['lg'],
+            render: renderStatus,
           },
           {
             title: t(`${DEFAULT_TRANSLATE_TABLE}.type`),
             dataIndex: 'type',
             key: 'type',
-            render: (type: Alert['type']) =>
-              t(`${DEFAULT_TRANSLATE_FORM}.alertTypes.${type}`),
+            responsive: ['lg'],
+            render: renderType,
           },
           {
-            title: t(`${DEFAULT_TRANSLATE_TABLE}.actions`),
+            title: lg ? t(`${DEFAULT_TRANSLATE_TABLE}.actions`) : undefined,
             key: 'actions',
+            width: lg ? 112 : 80,
             align: 'right',
             render: (_: unknown, alert) => (
               <div>
                 <Tooltip title={t(`${DEFAULT_TRANSLATE_TABLE}.modifyAlert`)}>
                   <Button
+                    aria-label={t(`${DEFAULT_TRANSLATE_TABLE}.modifyAlert`)}
                     type="text"
                     shape="circle"
                     icon={<EditOutlined />}
@@ -144,6 +166,7 @@ export function AlertsTable({
                 </Tooltip>
                 <Tooltip title={t(`${DEFAULT_TRANSLATE_TABLE}.deleteAlert`)}>
                   <Button
+                    aria-label={t(`${DEFAULT_TRANSLATE_TABLE}.deleteAlert`)}
                     type="text"
                     shape="circle"
                     icon={<DeleteOutlined />}
