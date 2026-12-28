@@ -76,7 +76,7 @@ function ProfileTab() {
         {t('settings.profile.subtitle')}
       </Typography.Paragraph>
 
-      <Space direction="vertical" size={12} className={styles.fullWidth}>
+      <Space orientation="vertical" size={12} className={styles.fullWidth}>
         <Card>
           <Space align="start" className={styles.summaryRow}>
             <div>
@@ -140,7 +140,7 @@ function SecurityTab() {
         {t('settings.security.subtitle')}
       </Typography.Paragraph>
 
-      <Space direction="vertical" size={12} className={styles.fullWidth}>
+      <Space orientation="vertical" size={12} className={styles.fullWidth}>
         <Card
           title={t('settings.security.password.label')}
           extra={<Button type="link">{t('settings.actions.update')}</Button>}
@@ -176,7 +176,7 @@ function SubscriptionTab() {
         {t('settings.subscription.subtitle')}
       </Typography.Paragraph>
 
-      <Space direction="vertical" size={12} className={styles.fullWidth}>
+      <Space orientation="vertical" size={12} className={styles.fullWidth}>
         <Card
           title={t('settings.subscription.currentPlan.label')}
           extra={<Button type="primary">{t('settings.actions.upgrade')}</Button>}

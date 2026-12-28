@@ -11,8 +11,8 @@ import {
   type PricingCurrency,
 } from '../constants';
 import { useTranslation } from 'react-i18next';
-import { Button, Card, Radio, Tag, Typography } from 'antd';
-import { CheckOutlined } from '@ant-design/icons';
+import { Button, Card, Grid, Radio, Tag, Typography } from 'antd';
+import { CheckOutlined, DownOutlined, UpOutlined } from '@ant-design/icons';
 import { cn } from '../../../shared/lib/cn';
 import styles from './PricingCard.module.scss';
 
@@ -30,9 +30,15 @@ export function PricingCard({
   onSelect,
 }: PricingCardProps) {
   const { t, i18n } = useTranslation('common');
+  const { md } = Grid.useBreakpoint();
+  const [expanded, setExpanded] = useState(false);
   const [selectedPeriod, setSelectedPeriod] = useState<BillingPeriod>(
     billingPeriods[0]
   );
+  const showDetails = md || expanded;
+  const visibleFeatures = showDetails
+    ? plan.featureKeys
+    : plan.featureKeys.slice(0, 3);
   const priceLocale = i18n.language.startsWith('ru') ? 'ru-RU' : 'en-US';
 
   const formatAmount = (amount: number) => amount.toLocaleString(priceLocale);
@@ -68,100 +74,116 @@ export function PricingCard({
           {t(plan.descriptionKey)}
         </Typography.Paragraph>
         <ul className={styles.featureList} role="list">
-          {plan.featureKeys.map((key) => (
+          {visibleFeatures.map((key) => (
             <li key={key} className={styles.featureRow}>
               <CheckOutlined className={styles.checkIcon} aria-hidden />
               <span>{t(key)}</span>
             </li>
           ))}
         </ul>
-        <div className={styles.cta}>
-          <div className={styles.billingPeriods}>
-            <Typography.Text strong className={styles.billingPeriodsTitle}>
-              {t('pricing.billingPeriods.title')}
-            </Typography.Text>
-            <Radio.Group
-              className={styles.billingPeriodsGroup}
-              value={selectedPeriod.months}
-              onChange={(e) => {
-                const period = billingPeriods.find(
-                  (p) => p.months === e.target.value
-                );
-                if (period) setSelectedPeriod(period);
-              }}
-            >
-              {billingPeriods.map((period) => {
-                const originalTotal = getBillingOriginalTotal(
-                  monthlyPrice,
-                  period.months
-                );
-                const total = getBillingTotal(
-                  monthlyPrice,
-                  period.months,
-                  period.discountPercent
-                );
-                const savings = getBillingSavings(
-                  monthlyPrice,
-                  period.months,
-                  period.discountPercent
-                );
-
-                return (
-                  <Radio
-                    key={period.months}
-                    value={period.months}
-                    className={styles.billingPeriodOption}
-                  >
-                    <span className={styles.billingPeriodLabel}>
-                      {t(
-                        period.discountPercent === 0
-                          ? 'pricing.billingPeriods.optionPlain'
-                          : 'pricing.billingPeriods.option',
-                        {
-                          months: period.months,
-                          discount: period.discountPercent,
-                        }
-                      )}
-                    </span>
-                    <div className={styles.billingPeriodPrices}>
-                      <span
-                        className={
-                          period.discountPercent !== 0
-                            ? styles.billingPeriodOriginal
-                            : styles.billingPeriodWithoutDiscount
-                        }
-                      >
-                        {formatAmount(originalTotal)}
-                        {currencyLabel}
-                      </span>
-                      {period.discountPercent !== 0 && (
-                        <>
-                          <span className={styles.billingPeriodDiscounted}>
-                            {formatAmount(total)}
-                            {currencyLabel}
-                          </span>
-                          <Tag
-                            className={styles.billingPeriodSavings}
-                            color="success"
-                          >
-                            {t('pricing.billingPeriods.savings', {
-                              amount: formatAmount(savings),
-                              currency: currencyLabel,
-                            })}
-                          </Tag>
-                        </>
-                      )}
-                    </div>
-                  </Radio>
-                );
-              })}
-            </Radio.Group>
-          </div>
-
-          <Button type={isSelected ? 'primary' : 'default'} block>
-            {t(plan.ctaKey)}
+        {!md && (
+          <Button
+            type="link"
+            block
+            icon={expanded ? <UpOutlined /> : <DownOutlined />}
+            aria-expanded={expanded}
+            onClick={(event) => {
+              event.stopPropagation();
+              setExpanded((open) => !open);
+            }}
+          >
+            {t(expanded ? 'pricing.hideDetails' : 'pricing.showDetails')}
           </Button>
-        </div>
+        )}
+        {showDetails && (
+          <div className={styles.cta}>
+            <div className={styles.billingPeriods}>
+              <Typography.Text strong className={styles.billingPeriodsTitle}>
+                {t('pricing.billingPeriods.title')}
+              </Typography.Text>
+              <Radio.Group
+                className={styles.billingPeriodsGroup}
+                value={selectedPeriod.months}
+                onChange={(e) => {
+                  const period = billingPeriods.find(
+                    (p) => p.months === e.target.value
+                  );
+                  if (period) setSelectedPeriod(period);
+                }}
+              >
+                {billingPeriods.map((period) => {
+                  const originalTotal = getBillingOriginalTotal(
+                    monthlyPrice,
+                    period.months
+                  );
+                  const total = getBillingTotal(
+                    monthlyPrice,
+                    period.months,
+                    period.discountPercent
+                  );
+                  const savings = getBillingSavings(
+                    monthlyPrice,
+                    period.months,
+                    period.discountPercent
+                  );
+
+                  return (
+                    <Radio
+                      key={period.months}
+                      value={period.months}
+                      className={styles.billingPeriodOption}
+                    >
+                      <span className={styles.billingPeriodLabel}>
+                        {t(
+                          period.discountPercent === 0
+                            ? 'pricing.billingPeriods.optionPlain'
+                            : 'pricing.billingPeriods.option',
+                          {
+                            months: period.months,
+                            discount: period.discountPercent,
+                          }
+                        )}
+                      </span>
+                      <div className={styles.billingPeriodPrices}>
+                        <span
+                          className={
+                            period.discountPercent !== 0
+                              ? styles.billingPeriodOriginal
+                              : styles.billingPeriodWithoutDiscount
+                          }
+                        >
+                          {formatAmount(originalTotal)}
+                          {currencyLabel}
+                        </span>
+                        {period.discountPercent !== 0 && (
+                          <>
+                            <span className={styles.billingPeriodDiscounted}>
+                              {formatAmount(total)}
+                              {currencyLabel}
+                            </span>
+                            <Tag
+                              className={styles.billingPeriodSavings}
+                              color="success"
+                            >
+                              {t('pricing.billingPeriods.savings', {
+                                amount: formatAmount(savings),
+                                currency: currencyLabel,
+                              })}
+                            </Tag>
+                          </>
+                        )}
+                      </div>
+                    </Radio>
+                  );
+                })}
+              </Radio.Group>
+            </div>
+
+            <Button type={isSelected ? 'primary' : 'default'} block>
+              {t(plan.ctaKey)}
+            </Button>
+          </div>
+        )}
       </div>
     </Card>
   );

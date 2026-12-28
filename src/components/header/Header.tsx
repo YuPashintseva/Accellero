@@ -217,7 +217,7 @@ export function Header() {
           </Flex>
         )}
         <div>
-          <Space direction="vertical" className={styles.fullWidth} size={4}>
+          <Space orientation="vertical" className={styles.fullWidth} size={4}>
             {navMenuItems.map((item) => (
               <Button
                 key={String(item.key)}
@@ -233,7 +233,7 @@ export function Header() {
         </div>
         <div className={styles.drawerActions}>
           {!isAuthorized ? (
-            <Space direction="vertical" className={styles.fullWidth}>
+            <Space orientation="vertical" className={styles.fullWidth}>
               <Button block onClick={() => navigate('/login')}>
                 {t('header.signin')}
               </Button>
@@ -246,7 +246,7 @@ export function Header() {
               </Button>
             </Space>
           ) : (
-            <Space direction="vertical" className={styles.fullWidth}>
+            <Space orientation="vertical" className={styles.fullWidth}>
               <Button
                 icon={<SettingOutlined />}
                 block
