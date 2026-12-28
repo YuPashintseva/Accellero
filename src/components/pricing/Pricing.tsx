@@ -40,7 +40,7 @@ export function Pricing() {
           </Flex>
           <Row gutter={[16, 16]} align="stretch">
             {plans.map((p) => (
-              <Col key={p.nameKey} xs={24} md={8} className={styles.col}>
+              <Col key={p.nameKey} xs={24} md={12} xl={8} className={styles.col}>
                 <PricingCard
                   plan={p}
                   currency={currency}
